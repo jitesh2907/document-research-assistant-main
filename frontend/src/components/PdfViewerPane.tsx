@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -9,9 +9,20 @@ import {
   ZoomOut,
   Highlighter,
   ExternalLink,
+  ShieldCheck,
+  CheckCircle2,
+  AlertTriangle,
+  Sparkles,
 } from "lucide-react";
 import { getDocumentChunks, getDocumentPdfUrl, getPageImageUrl } from "@/lib/api";
-import type { BoundingBox, Citation, DocumentInfo, ParagraphChunk } from "@/lib/types";
+import type {
+  BoundingBox,
+  Citation,
+  ClaimVerification,
+  DocumentInfo,
+  ParagraphChunk,
+  VerdictType,
+} from "@/lib/types";
 
 interface PdfViewerPaneProps {
   documents: DocumentInfo[];
@@ -19,6 +30,7 @@ interface PdfViewerPaneProps {
   activePage: number;
   activeCitation: Citation | null;
   previewCitation: Citation | null;
+  claims?: ClaimVerification[];
   onSelectDoc: (docId: string) => void;
   onChangePage: (page: number) => void;
 }
@@ -79,6 +91,7 @@ export function PdfViewerPane({
   activePage,
   activeCitation,
   previewCitation,
+  claims = [],
   onSelectDoc,
   onChangePage,
 }: PdfViewerPaneProps) {
@@ -98,6 +111,15 @@ export function PdfViewerPane({
   const maxPages = currentDoc?.page_count ?? 1;
   const isPdf = currentDoc?.source_type === "pdf";
   const isImage = currentDoc?.source_type === "image";
+
+  // Derive verdict (Green/Amber) for the focused citation
+  const activeVerdict: VerdictType = useMemo(() => {
+    if (!focusedCitation) return "supported";
+    const matchingClaim = claims.find((cl) =>
+      cl.citation_ids.includes(focusedCitation.citation_id)
+    );
+    return matchingClaim?.verdict ?? "supported";
+  }, [focusedCitation, claims]);
 
   // Reset fallback state when switching documents.
   useEffect(() => {
@@ -255,7 +277,7 @@ export function PdfViewerPane({
         })}
       </div>
 
-      {/* Viewer Controls */}
+      {/* Viewer Controls & Phase 2 Trust Highlights */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-3 py-2 bg-white shrink-0">
         <div className="flex items-center gap-1.5">
           <button
@@ -285,11 +307,29 @@ export function PdfViewerPane({
           </button>
         </div>
 
+        {/* Phase 2: Bounding-box Active Badge & Retrieval Scores */}
         {showCitationHere && (
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900">
-            <Highlighter className="h-3 w-3 text-emerald-700" />
-            [{focusedCitation.citation_id}] • Para {focusedCitation.paragraph_index + 1}
-            {focusedCitation.ocr_used ? " (OCR)" : ""}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                activeVerdict === "supported"
+                  ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+                  : "bg-amber-50 border-amber-300 text-amber-900"
+              }`}
+            >
+              <Highlighter className="h-3 w-3" />
+              <span>[{focusedCitation.citation_id}]</span>
+              <span>{activeVerdict === "supported" ? "🟢 Verified" : "🟡 Inferred"}</span>
+              <span>• Para {focusedCitation.paragraph_index + 1}</span>
+              {focusedCitation.ocr_used && <span className="text-[10px] uppercase font-mono">(OCR)</span>}
+            </div>
+            <div className="hidden sm:inline-flex items-center gap-1 rounded bg-slate-100 border border-slate-200 px-2 py-0.5 text-[10px] font-mono text-slate-600">
+              <span>RRF: {(focusedCitation.rrf_score * 100).toFixed(1)}</span>
+              <span className="opacity-40">|</span>
+              <span>Vec: {focusedCitation.dense_score.toFixed(2)}</span>
+              <span className="opacity-40">|</span>
+              <span>BM25: {focusedCitation.bm25_score.toFixed(2)}</span>
+            </div>
           </div>
         )}
 
@@ -330,7 +370,7 @@ export function PdfViewerPane({
         </div>
       </div>
 
-      {/* Viewport */}
+      {/* Viewport Canvas with Bounding-Box Overlays */}
       <div className="flex-1 overflow-auto bg-slate-200/70 p-4 flex justify-center items-start">
         {isPdf || isImage ? (
           <div
@@ -351,24 +391,46 @@ export function PdfViewerPane({
               />
             )}
 
-            {paragraphBoxes.map((box, idx) => (
-              <div
-                key={`para-${idx}`}
-                ref={idx === 0 ? highlightRef : undefined}
-                className="pointer-events-none absolute rounded-sm border-2 border-emerald-500 bg-yellow-300/25 citation-highlight-pulse"
-                style={{
-                  left: `${box.x0 * 100}%`,
-                  top: `${box.y0 * 100}%`,
-                  width: `${Math.max(0.8, (box.x1 - box.x0) * 100)}%`,
-                  height: `${Math.max(0.8, (box.y1 - box.y0) * 100)}%`,
-                }}
-              />
-            ))}
+            {/* Phase 2: Translucent Bounding-Box Highlighting with Floating Tag */}
+            {paragraphBoxes.map((box, idx) => {
+              const isGreen = activeVerdict === "supported";
+              const borderClasses = isGreen
+                ? "border-emerald-500 bg-emerald-400/20 ring-4 ring-emerald-400/30"
+                : "border-amber-500 bg-amber-400/25 ring-4 ring-amber-400/30";
 
+              return (
+                <div
+                  key={`para-${idx}`}
+                  ref={idx === 0 ? highlightRef : undefined}
+                  className={`pointer-events-none absolute rounded-sm border-2 citation-highlight-pulse transition-all ${borderClasses}`}
+                  style={{
+                    left: `${box.x0 * 100}%`,
+                    top: `${box.y0 * 100}%`,
+                    width: `${Math.max(0.8, (box.x1 - box.x0) * 100)}%`,
+                    height: `${Math.max(0.8, (box.y1 - box.y0) * 100)}%`,
+                  }}
+                >
+                  {/* Floating Tag over Bounding Box */}
+                  {idx === 0 && focusedCitation && (
+                    <div
+                      className={`absolute -top-7 left-0 pointer-events-auto z-20 flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[10px] font-bold text-white shadow-md whitespace-nowrap ${
+                        isGreen ? "bg-emerald-600" : "bg-amber-600"
+                      }`}
+                    >
+                      <span>[{focusedCitation.citation_id}]</span>
+                      <span>{isGreen ? "🟢 Verified Claim" : "🟡 Inferred Synthesis"}</span>
+                      <span className="opacity-80">Para {focusedCitation.paragraph_index + 1}</span>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {/* Exact Quote Highlighting Overlay */}
             {quoteBoxes.map((box, idx) => (
               <div
                 key={`quote-${idx}`}
-                className="pointer-events-none absolute rounded-xs bg-emerald-300/35 mix-blend-multiply"
+                className="pointer-events-none absolute rounded-xs bg-yellow-400/40 border border-yellow-500/60 mix-blend-multiply"
                 style={{
                   left: `${box.x0 * 100}%`,
                   top: `${box.y0 * 100}%`,
@@ -392,16 +454,34 @@ export function PdfViewerPane({
               pageChunks.map((chunk) => {
                 const isCited =
                   focusedCitation && focusedCitation.chunk_id === chunk.chunk_id;
+                const isGreen = activeVerdict === "supported";
+
                 return (
                   <div
                     key={chunk.chunk_id}
                     ref={isCited ? highlightRef : undefined}
                     className={`rounded-lg border p-3.5 transition-all ${
                       isCited
-                        ? "border-emerald-500 bg-yellow-100/70 ring-2 ring-emerald-300/60"
+                        ? isGreen
+                          ? "border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-300/80"
+                          : "border-amber-500 bg-amber-50/70 ring-2 ring-amber-300/80"
                         : "border-slate-200 bg-slate-50/40"
                     }`}
                   >
+                    {isCited && focusedCitation && (
+                      <div className="flex items-center gap-1.5 mb-2">
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[10px] font-bold text-white ${
+                            isGreen ? "bg-emerald-600" : "bg-amber-600"
+                          }`}
+                        >
+                          [{focusedCitation.citation_id}] {isGreen ? "🟢 Verified" : "🟡 Inferred"}
+                        </span>
+                        <span className="text-[10px] text-slate-500 font-mono">
+                          RRF: {(focusedCitation.rrf_score * 100).toFixed(1)}
+                        </span>
+                      </div>
+                    )}
                     {chunk.section_label && (
                       <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
                         {chunk.section_label}

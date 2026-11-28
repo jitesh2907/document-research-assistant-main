@@ -57,6 +57,8 @@ import { AnswerWithFootnotes } from "@/components/AnswerWithFootnotes";
 import { VerificationInspector } from "@/components/VerificationInspector";
 import { PdfViewerPane } from "@/components/PdfViewerPane";
 import { SettingsModal } from "@/components/SettingsModal";
+import { PhaseBanner } from "@/components/PhaseBanner";
+import { LangGraphVisualizer } from "@/components/LangGraphVisualizer";
 
 const DEFAULT_INFERENCE: InferenceSettings = {
   inferenceMode: "local",
@@ -102,6 +104,7 @@ export default function HomePage() {
   const [previewCitation, setPreviewCitation] = useState<Citation | null>(null);
   const [viewerDocId, setViewerDocId] = useState<string | null>(null);
   const [viewerPage, setViewerPage] = useState<number>(1);
+  const [splitLayout, setSplitLayout] = useState<"standard" | "wideDoc">("standard");
 
   useEffect(() => {
     try {
@@ -410,6 +413,9 @@ export default function HomePage() {
         onClose={() => setSettingsOpen(false)}
       />
 
+      {/* Phase 1 & Phase 2 Architecture Banner */}
+      <PhaseBanner />
+
       {/* Top Bar */}
       <header className="border-b border-slate-200 bg-white px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -427,6 +433,19 @@ export default function HomePage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
+          {/* Split View Layout Toggle (Phase 1) */}
+          <button
+            type="button"
+            onClick={() => setSplitLayout((prev) => (prev === "standard" ? "wideDoc" : "standard"))}
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+            title="Toggle Split-Screen Layout Ratio"
+          >
+            <span>Split:</span>
+            <span className="font-mono text-indigo-700 font-bold">
+              {splitLayout === "standard" ? "50/50" : "40/60 Wide"}
+            </span>
+          </button>
+
           {health && (
             <span className="rounded-full bg-slate-100 border border-slate-200 px-2.5 py-1 text-slate-700">
               {activeDocCount}/{documents.length} active • {health.conversation_count} saved chats • OCR: {health.ocr_backend}
@@ -474,7 +493,7 @@ export default function HomePage() {
       {/* Main 3-Column Research Workspace */}
       <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 min-h-0">
         {/* Left Sidebar: Smart Workspaces, Files, & Persistent Chat History */}
-        <aside className="lg:col-span-3 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs overflow-y-auto">
+        <aside className={`${splitLayout === "wideDoc" ? "lg:col-span-2" : "lg:col-span-3"} flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs overflow-y-auto`}>
           {/* Smart Workspaces / Collections */}
           <div className="space-y-2 border-b border-slate-200 pb-3">
             <div className="flex items-center justify-between">
@@ -834,11 +853,22 @@ export default function HomePage() {
             </div>
           )}
 
+          {/* Phase 1: LangGraph Self-Reflection Verifier Pipeline Visualizer */}
+          {(querying || streamTrace.length > 0 || (response && response.pipeline_trace.length > 0)) && (
+            <LangGraphVisualizer
+              pipelineTrace={response ? response.pipeline_trace : streamTrace}
+              isQuerying={querying}
+              modelUsed={response?.model_used}
+              inferenceModeUsed={response?.inference_mode_used}
+              subQueries={response?.sub_queries}
+            />
+          )}
+
           {/* Live Streaming Output OR Final Verified Answer */}
           {querying ? (
             <div className="rounded-xl border border-indigo-200 bg-white p-4 shadow-xs space-y-3">
               <div className="flex items-center justify-between text-xs font-semibold text-indigo-800">
-                <span>Live Streaming Answer</span>
+                <span>Live Streaming Answer (Phase 1 Synthesis)</span>
                 <span className="font-mono text-[11px]">
                   {streamTrace.length > 0
                     ? streamTrace[streamTrace.length - 1].node
@@ -901,14 +931,15 @@ export default function HomePage() {
           ) : null}
         </section>
 
-        {/* Right Pane: Side-by-Side Document & Bounding-Box Viewer */}
-        <section className="lg:col-span-5 h-[78vh] lg:h-[calc(100vh-6.25rem)] min-h-[520px]">
+        {/* Right Pane: Split PDF Viewer with Phase 2 Bounding-Box Overlays */}
+        <section className={`${splitLayout === "wideDoc" ? "lg:col-span-6" : "lg:col-span-5"} h-[78vh] lg:h-[calc(100vh-6.25rem)] min-h-[520px]`}>
           <PdfViewerPane
             documents={documents}
             activeDocId={viewerDocId}
             activePage={viewerPage}
             activeCitation={activeCitation}
             previewCitation={previewCitation}
+            claims={response?.claims ?? streamClaims}
             onSelectDoc={(docId) => setViewerDocId(docId)}
             onChangePage={(page) => setViewerPage(page)}
           />

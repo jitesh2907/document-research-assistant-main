@@ -14,6 +14,7 @@
   <strong>An enterprise-grade, privacy-first Retrieval-Augmented Generation (RAG) system with self-reflection citation verification, exact bounding-box document highlighting, and dual-mode (Local / BYOK Cloud) inference.</strong>
 </p>
 
+[🗺️ Delivery Roadmap](#️-product-delivery-roadmap) •
 [✨ Key Features](#-key-features) •
 [🏛️ System Architecture](#️-system-architecture) •
 [🚦 Visual Trust & Citation UX](#-visual-trust--citation-ux) •
@@ -23,6 +24,15 @@
 [⚙️ Configuration](#️-configuration)
 
 </div>
+
+---
+
+## 🗺️ Product Delivery Roadmap
+
+| Phase | Core Capabilities | Objective & Value Proposition |
+| :--- | :--- | :--- |
+| **Phase 1: Core MVP** | **Hybrid Search + LangGraph Verifier + Split PDF Viewer** | **Proves the core value proposition.** Fuses dense semantic vector embeddings (`FastEmbed BAAI/bge-small-en-v1.5`) with exact lexical matching (`rank-bm25`) via Reciprocal Rank Fusion (RRF). Executes a stateful LangGraph self-reflection pipeline to grade retrieved chunks and eliminate hallucinations before outputting to a synchronized side-by-side reading canvas. |
+| **Phase 2: Trust UX** | **Bounding-Box PDF Highlights + Green/Amber/Red Badges** | **Makes the app visually impressive and immediately intuitive.** Extracts exact physical coordinates `(x0, y0, x1, y1)` for every paragraph, table, and quote. Overlays glowing translucent bounding boxes on the PDF canvas with floating confidence badges: **🟢 Green (Directly Verified)**, **🟡 Amber (Inferred Cross-Section)**, and **🔴 Red (Unsupported & Stripped)**. |
 
 ---
 
