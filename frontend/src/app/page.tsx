@@ -494,12 +494,12 @@ export default function HomePage() {
       <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 min-h-0">
         {/* Left Sidebar: Smart Workspaces, Files, & Persistent Chat History */}
         <aside className={`${splitLayout === "wideDoc" ? "lg:col-span-2" : "lg:col-span-3"} flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs overflow-y-auto`}>
-          {/* Smart Workspaces / Collections */}
+          {/* Smart Workspaces / Collections (Phase 3) */}
           <div className="space-y-2 border-b border-slate-200 pb-3">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
                 <FolderOpen className="h-3.5 w-3.5 text-indigo-600" />
-                Workspace
+                Workspaces (Phase 3)
               </span>
               <button
                 type="button"
@@ -542,19 +542,20 @@ export default function HomePage() {
             )}
           </div>
 
-          {/* Files Header */}
+          {/* Files Header (Phase 3 Multi-Format) */}
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-              Files ({activeDocCount}/{documents.length} active)
+              Files • Multi-Format ({activeDocCount}/{documents.length} active)
             </h2>
             <button
               type="button"
               onClick={handleLoadSamples}
               disabled={loadingSamples}
               className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+              title="Phase 4: Load pre-loaded demo documents"
             >
               <RotateCcw className={`h-3 w-3 ${loadingSamples ? "animate-spin" : ""}`} />
-              Samples
+              Demo Docs (Phase 4)
             </button>
           </div>
 
@@ -729,10 +730,11 @@ export default function HomePage() {
           <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                One-Click Study &amp; Work Tools
+                Workflows &amp; Export (Phase 4)
               </span>
               {(response || activeConversationId) && (
                 <div className="flex items-center gap-1">
+                  <span className="text-[10px] text-slate-500 font-medium mr-1 hidden sm:inline">Export Report:</span>
                   <Download className="h-3 w-3 text-slate-400 mr-0.5" />
                   {(["markdown", "docx", "pdf"] as ExportFormat[]).map((fmt) => (
                     <button
@@ -741,6 +743,7 @@ export default function HomePage() {
                       disabled={exporting}
                       onClick={() => handleExport(fmt)}
                       className="rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-slate-700 cursor-pointer"
+                      title={`Export verified findings as .${fmt.toUpperCase()}`}
                     >
                       {fmt === "markdown" ? ".MD" : `.${fmt}`}
                     </button>
@@ -828,11 +831,12 @@ export default function HomePage() {
             </div>
           </form>
 
-          {/* Starter Questions */}
+          {/* Starter Questions (Phase 4 Demo Docs) */}
           {starterQuestions.length > 0 && !response && !querying && (
             <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs space-y-2">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                Try Built-in Sample Questions
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 flex items-center justify-between">
+                <span>Try Pre-loaded Demo Questions (Phase 4)</span>
+                <span className="text-[10px] text-indigo-600 font-normal">Instant 5-sec verification test</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {starterQuestions.map((sq, idx) => (
