@@ -53,12 +53,25 @@ import type {
   WorkflowMode,
   WorkspaceInfo,
 } from "@/lib/types";
+import dynamic from "next/dynamic";
 import { AnswerWithFootnotes } from "@/components/AnswerWithFootnotes";
 import { VerificationInspector } from "@/components/VerificationInspector";
-import { PdfViewerPane } from "@/components/PdfViewerPane";
 import { SettingsModal } from "@/components/SettingsModal";
 import { PhaseBanner } from "@/components/PhaseBanner";
 import { LangGraphVisualizer } from "@/components/LangGraphVisualizer";
+
+const PdfViewerPane = dynamic(
+  () => import("@/components/PdfViewerPane").then((mod) => mod.PdfViewerPane),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-full flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-400">
+        <Loader2 className="h-8 w-8 animate-spin text-slate-300 mb-2" />
+        <span className="text-xs">Loading Document Viewer...</span>
+      </div>
+    ),
+  }
+);
 
 const DEFAULT_INFERENCE: InferenceSettings = {
   inferenceMode: "local",
