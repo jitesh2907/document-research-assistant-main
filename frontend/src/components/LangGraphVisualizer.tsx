@@ -79,7 +79,7 @@ export function LangGraphVisualizer({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-950">
           <GitBranch className="h-4 w-4 text-indigo-600" />
-          <span>LangGraph Verifier Pipeline (Phase 1)</span>
+          <span>LangGraph Self-Reflection Verifier</span>
           {modelUsed && (
             <span className="rounded bg-indigo-100/80 px-1.5 py-0.5 font-mono text-[10px] text-indigo-800">
               {inferenceModeUsed?.toUpperCase()} • {modelUsed}

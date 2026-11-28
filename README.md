@@ -18,7 +18,7 @@
   🌐 <strong>Live App:</strong> <a href="https://document-research-assistant-main-mauve.vercel.app/">document-research-assistant-main-mauve.vercel.app</a> • ⚡ <strong>Vercel Console:</strong> <a href="https://vercel.com/agentic-pro/document-research-assistant-main">agentic-pro/document-research-assistant-main</a>
 </p>
 
-[🗺️ Delivery Roadmap](#️-product-delivery-roadmap) •
+[💎 Core Capabilities](#-core-capabilities) •
 [✨ Key Features](#-key-features) •
 [🏛️ System Architecture](#️-system-architecture) •
 [🚦 Visual Trust & Citation UX](#-visual-trust--citation-ux) •
@@ -31,14 +31,15 @@
 
 ---
 
-## 🗺️ Product Delivery Roadmap
+## 💎 Core Capabilities
 
-| Phase | Core Capabilities | Objective & Value Proposition |
+| Capability | Engineering Architecture | What It Solves |
 | :--- | :--- | :--- |
-| **Phase 1: Core MVP** | **Hybrid Search + LangGraph Verifier + Split PDF Viewer** | **Proves the core value proposition.** Fuses dense semantic vector embeddings (`FastEmbed BAAI/bge-small-en-v1.5`) with exact lexical matching (`rank-bm25`) via Reciprocal Rank Fusion (RRF). Executes a stateful LangGraph self-reflection pipeline to grade retrieved chunks and eliminate hallucinations before outputting to a synchronized side-by-side reading canvas. |
-| **Phase 2: Trust UX** | **Bounding-Box PDF Highlights + Green/Amber/Red Badges** | **Makes the app visually impressive and immediately intuitive.** Extracts exact physical coordinates `(x0, y0, x1, y1)` for every paragraph, table, and quote. Overlays glowing translucent bounding boxes on the PDF canvas with floating confidence badges: **🟢 Green (Directly Verified)**, **🟡 Amber (Inferred Cross-Section)**, and **🔴 Red (Unsupported & Stripped)**. |
-| **Phase 3: Universal Access** | **BYOK Cloud API Toggle + .docx/.pptx/OCR Support + Workspaces** | **Makes it useful for non-developers and messy real-world files.** Eliminates GPU hardware requirements with a 1-click toggle between 100% Private Local mode (Ollama) and Bring-Your-Own-Key Cloud mode (Groq, OpenAI, Gemini). Automatically runs RapidOCR on scanned PDFs/images and extracts `.docx`, `.pptx`, and `.xlsx` files into structured Markdown. Provides smart SQLite workspace folders to organize files. |
-| **Phase 4: Distribution** | **Docker Compose + Pre-loaded Demo Docs + Export to PDF/Markdown** | **Turns it into a shareable, portfolio-ready product.** Launches the entire stack (FastAPI backend + Qdrant vector engine + Next.js frontend) in a single `docker compose up --build`. Pre-loads 3 built-in domain demo documents (Research Paper, Financial Report with ruled tables, and Enterprise SLA Contract) with 5-second starter queries. Exports verified findings and footnotes into clean `.pdf`, `.docx`, or `.md` reports. |
+| **Hybrid Search & Fusion** | **Dense Embeddings + Lexical BM25 (RRF)** | Fuses dense semantic vector embeddings (`FastEmbed BAAI/bge-small-en-v1.5`) with exact lexical matching (`rank-bm25`) via Reciprocal Rank Fusion (RRF), ensuring needle-in-haystack search accuracy. |
+| **Visual Trust & Grounding** | **Bounding-Box Overlays + Traffic-Light Badges** | Extracts exact physical coordinates `(x0, y0, x1, y1)` for every cited paragraph or table. Overlays glowing translucent highlight boxes on the rendered PDF with confidence badges: **🟢 Green (Directly Verified)**, **🟡 Amber (Inferred)**, and **🔴 Red (Unsupported & Stripped)**. |
+| **Universal Ingestion & OCR** | **Multi-Format Parsers + RapidOCR Fallback** | Runs RapidOCR on scanned PDFs/images and parses `.docx`, `.pptx`, `.xlsx`, `.csv`, `.md`, and web/YouTube links into clean structured Markdown tables with preserved headers. |
+| **Dual-Mode Inference** | **100% Private Local (Ollama) & BYOK Cloud APIs** | Seamless toggle between 100% offline private local inference (Ollama) for sensitive documents, and low-latency cloud inference (Groq, OpenAI, Gemini) for laptops without GPUs. |
+| **Workspaces & Export** | **SQLite History + Multi-Format Reports** | Organize files into named collections and export complete research threads with verified footnotes into clean **Word (`.docx`)**, **PDF (`.pdf`)**, or **Markdown (`.md`)**. |
 
 ---
 

@@ -66,15 +66,15 @@ export function SettingsModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-100">
       <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
-        {/* Header with Phase 3 Universal Access Badge */}
+        {/* Header with Inference Settings Badge */}
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 bg-slate-50">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded bg-amber-500 text-white px-1.5 py-0.2 font-mono font-bold text-[9px]">
-                PHASE 3
+              <span className="rounded bg-indigo-600 text-white px-2 py-0.5 font-mono font-semibold text-[10px] tracking-wide">
+                ENGINE
               </span>
               <h2 className="text-sm font-bold text-slate-900">
-                Dual-Mode Inference (Universal Access)
+                Dual-Mode Inference Settings
               </h2>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">

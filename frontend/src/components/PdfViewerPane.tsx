@@ -277,7 +277,7 @@ export function PdfViewerPane({
         })}
       </div>
 
-      {/* Viewer Controls & Phase 2 Trust Highlights */}
+      {/* Viewer Controls & Trust Highlights */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-3 py-2 bg-white shrink-0">
         <div className="flex items-center gap-1.5">
           <button
@@ -307,7 +307,7 @@ export function PdfViewerPane({
           </button>
         </div>
 
-        {/* Phase 2: Bounding-box Active Badge & Retrieval Scores */}
+        {/* Bounding-box Active Badge & Retrieval Scores */}
         {showCitationHere && (
           <div className="flex flex-wrap items-center gap-1.5">
             <div
@@ -391,7 +391,7 @@ export function PdfViewerPane({
               />
             )}
 
-            {/* Phase 2: Translucent Bounding-Box Highlighting with Floating Tag */}
+            {/* Translucent Bounding-Box Highlighting with Floating Tag */}
             {paragraphBoxes.map((box, idx) => {
               const isGreen = activeVerdict === "supported";
               const borderClasses = isGreen

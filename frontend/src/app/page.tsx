@@ -57,7 +57,6 @@ import dynamic from "next/dynamic";
 import { AnswerWithFootnotes } from "@/components/AnswerWithFootnotes";
 import { VerificationInspector } from "@/components/VerificationInspector";
 import { SettingsModal } from "@/components/SettingsModal";
-import { PhaseBanner } from "@/components/PhaseBanner";
 import { LangGraphVisualizer } from "@/components/LangGraphVisualizer";
 
 const PdfViewerPane = dynamic(
@@ -426,27 +425,29 @@ export default function HomePage() {
         onClose={() => setSettingsOpen(false)}
       />
 
-      {/* Phase 1 & Phase 2 Architecture Banner */}
-      <PhaseBanner />
-
       {/* Top Bar */}
-      <header className="border-b border-slate-200 bg-white px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-slate-900 text-white flex items-center justify-center">
-            <BookOpen className="h-4 w-4" />
+      <header className="border-b border-slate-200 bg-white/95 backdrop-blur-xs px-5 py-3 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+        <div className="flex items-center gap-3">
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white flex items-center justify-center shadow-xs ring-1 ring-slate-900/10">
+            <BookOpen className="h-4 w-4 text-indigo-300" />
           </div>
           <div>
-            <h1 className="text-sm font-bold tracking-tight text-slate-900">
-              CitationRAG Research Workspace
-            </h1>
+            <div className="flex items-center gap-2">
+              <h1 className="text-sm font-bold tracking-tight text-slate-900">
+                CitationRAG
+              </h1>
+              <span className="rounded-md bg-indigo-50 border border-indigo-200/80 px-1.5 py-0.2 text-[10px] font-bold text-indigo-700 uppercase tracking-wider">
+                Research Assistant
+              </span>
+            </div>
             <p className="text-[11px] text-slate-500">
-              SQLite Persistent Workspaces • Streaming Verification • Markdown / Word / PDF Export
+              Grounded Multi-Document Search • Self-Reflection Verification • Split Canvas
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          {/* Split View Layout Toggle (Phase 1) */}
+          {/* Split View Layout Toggle */}
           <button
             type="button"
             onClick={() => setSplitLayout((prev) => (prev === "standard" ? "wideDoc" : "standard"))}
@@ -507,12 +508,12 @@ export default function HomePage() {
       <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 min-h-0">
         {/* Left Sidebar: Smart Workspaces, Files, & Persistent Chat History */}
         <aside className={`${splitLayout === "wideDoc" ? "lg:col-span-2" : "lg:col-span-3"} flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs overflow-y-auto`}>
-          {/* Smart Workspaces / Collections (Phase 3) */}
+          {/* Smart Workspaces / Collections */}
           <div className="space-y-2 border-b border-slate-200 pb-3">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
                 <FolderOpen className="h-3.5 w-3.5 text-indigo-600" />
-                Workspaces (Phase 3)
+                Workspaces
               </span>
               <button
                 type="button"
@@ -555,7 +556,7 @@ export default function HomePage() {
             )}
           </div>
 
-          {/* Files Header (Phase 3 Multi-Format) */}
+          {/* Files Header */}
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
               Files • Multi-Format ({activeDocCount}/{documents.length} active)
@@ -565,10 +566,10 @@ export default function HomePage() {
               onClick={handleLoadSamples}
               disabled={loadingSamples}
               className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
-              title="Phase 4: Load pre-loaded demo documents"
+              title="Load pre-loaded sample documents"
             >
               <RotateCcw className={`h-3 w-3 ${loadingSamples ? "animate-spin" : ""}`} />
-              Demo Docs (Phase 4)
+              Sample Docs
             </button>
           </div>
 
@@ -743,7 +744,7 @@ export default function HomePage() {
           <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                Workflows &amp; Export (Phase 4)
+                Workflows &amp; Export
               </span>
               {(response || activeConversationId) && (
                 <div className="flex items-center gap-1">
@@ -844,12 +845,12 @@ export default function HomePage() {
             </div>
           </form>
 
-          {/* Starter Questions (Phase 4 Demo Docs) */}
+          {/* Starter Questions */}
           {starterQuestions.length > 0 && !response && !querying && (
             <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs space-y-2">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 flex items-center justify-between">
-                <span>Try Pre-loaded Demo Questions (Phase 4)</span>
-                <span className="text-[10px] text-indigo-600 font-normal">Instant 5-sec verification test</span>
+                <span>Starter Research Questions</span>
+                <span className="text-[10px] text-indigo-600 font-normal">Instant citation verification</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {starterQuestions.map((sq, idx) => (
@@ -870,7 +871,7 @@ export default function HomePage() {
             </div>
           )}
 
-          {/* Phase 1: LangGraph Self-Reflection Verifier Pipeline Visualizer */}
+          {/* LangGraph Self-Reflection Verifier Pipeline Visualizer */}
           {(querying || streamTrace.length > 0 || (response && response.pipeline_trace.length > 0)) && (
             <LangGraphVisualizer
               pipelineTrace={response ? response.pipeline_trace : streamTrace}
@@ -885,7 +886,7 @@ export default function HomePage() {
           {querying ? (
             <div className="rounded-xl border border-indigo-200 bg-white p-4 shadow-xs space-y-3">
               <div className="flex items-center justify-between text-xs font-semibold text-indigo-800">
-                <span>Live Streaming Answer (Phase 1 Synthesis)</span>
+                <span>Grounded Answer Synthesis</span>
                 <span className="font-mono text-[11px]">
                   {streamTrace.length > 0
                     ? streamTrace[streamTrace.length - 1].node
@@ -948,7 +949,7 @@ export default function HomePage() {
           ) : null}
         </section>
 
-        {/* Right Pane: Split PDF Viewer with Phase 2 Bounding-Box Overlays */}
+        {/* Right Pane: Split PDF Viewer with Bounding-Box Overlays */}
         <section className={`${splitLayout === "wideDoc" ? "lg:col-span-6" : "lg:col-span-5"} h-[78vh] lg:h-[calc(100vh-6.25rem)] min-h-[520px]`}>
           <PdfViewerPane
             documents={documents}

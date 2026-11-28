@@ -126,12 +126,12 @@ export function AnswerWithFootnotes({
 
   return (
     <div className="space-y-3.5">
-      {/* Phase 2: Traffic-Light Trust Badges Header */}
+      {/* Citation Trust Badges Header */}
       {claims.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 pb-2.5 border-b border-slate-100 text-xs">
           <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
             <ShieldCheck className="h-3.5 w-3.5 text-indigo-600" />
-            Phase 2 Trust Badges:
+            Verification Badges:
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
             <CheckCircle2 className="h-3 w-3 text-emerald-600" />
@@ -204,7 +204,7 @@ export function AnswerWithFootnotes({
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900 space-y-1.5 shadow-xs">
           <div className="font-bold flex items-center gap-1.5 text-rose-950">
             <XCircle className="h-4 w-4 text-rose-600" />
-            Phase 2 Protection: Removed Unsupported Claims (Not Found in Documents)
+            Verification Guard: Removed Unsupported Claims (Not Found in Documents)
           </div>
           {strippedClaims.map((sc) => (
             <div key={sc.claim_id} className="text-[11px] text-rose-800 pl-5">
