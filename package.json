@@ -1,0 +1,23 @@
+{
+  "name": "document-research-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Multi-Document Research Assistant with Citation Verification",
+  "scripts": {
+    "build": "npm --prefix frontend run build",
+    "dev": "npm --prefix frontend run dev",
+    "start": "npm --prefix frontend run start",
+    "lint": "npm --prefix frontend run lint"
+  },
+  "keywords": [
+    "rag",
+    "langgraph",
+    "fastapi",
+    "nextjs",
+    "qdrant",
+    "citation-verification",
+    "research-assistant"
+  ],
+  "author": "Jitesh Middi (https://github.com/jitesh2907)",
+  "license": "MIT"
+}

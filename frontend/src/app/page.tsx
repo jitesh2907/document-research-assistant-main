@@ -152,8 +152,8 @@ export default function HomePage() {
       } catch (err) {
         setError(
           err instanceof Error
-            ? err.message
-            : "Unable to connect to FastAPI backend on port 8000."
+            ? `${err.message} (If running on Vercel, configure NEXT_PUBLIC_API_URL in Project Settings)`
+            : "Unable to connect to backend. If running on Vercel, please set NEXT_PUBLIC_API_URL in Project Settings."
         );
       }
     },

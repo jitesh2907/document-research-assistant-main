@@ -7,6 +7,7 @@
 [![React](https://img.shields.io/badge/React-19.0-61DAFB.svg?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-Stateful_RAG-FF4B4B.svg?style=for-the-badge&logo=langchain&logoColor=white)](https://www.langchain.com/langgraph)
 [![Qdrant](https://img.shields.io/badge/Qdrant-Vector_Search-DC2626.svg?style=for-the-badge&logo=qdrant&logoColor=white)](https://qdrant.tech/)
+[![Vercel](https://img.shields.io/badge/Vercel-Ready-black.svg?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
@@ -155,7 +156,19 @@ flowchart TD
 
 ## 🚀 Quick Start
 
-### Option A: One-Command Docker Compose (Recommended)
+### Option A: Deploy Frontend to Vercel (1-Click Cloud)
+
+Deploy the Next.js React 19 frontend instantly to Vercel:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fjitesh2907%2Fdocument-research-assistant-main&project-name=citation-rag-assistant&repository-name=document-research-assistant-main&env=NEXT_PUBLIC_API_URL)
+
+1. Click the **Deploy** button above or import [`jitesh2907/document-research-assistant-main`](https://github.com/jitesh2907/document-research-assistant-main) in your [Vercel Dashboard](https://vercel.com/new).
+2. The included root [`vercel.json`](vercel.json) automatically compiles the Next.js application with zero configuration.
+3. In **Environment Variables**, set `NEXT_PUBLIC_API_URL` to your backend URL (e.g., hosted on Render, Railway, or Fly.io; leave blank to connect to your local backend on port 8000).
+
+---
+
+### Option B: One-Command Docker Compose (Full Stack)
 
 Run the entire stack (FastAPI Backend + Qdrant Vector Engine + Next.js Frontend):
 
@@ -174,7 +187,7 @@ docker compose up --build
 
 ---
 
-### Option B: Local Native Setup
+### Option C: Local Native Setup
 
 <details open>
 <summary><b>1. Backend Setup (Python 3.11+)</b></summary>
