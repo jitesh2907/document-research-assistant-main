@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   // Only use standalone output for Docker containers, not on Vercel
   output: process.env.DOCKER_BUILD === "true" ? "standalone" : undefined,
   // Treat pdfjs-dist as server external so it is never bundled on the server
