@@ -7,12 +7,15 @@
 [![React](https://img.shields.io/badge/React-19.0-61DAFB.svg?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-Stateful_RAG-FF4B4B.svg?style=for-the-badge&logo=langchain&logoColor=white)](https://www.langchain.com/langgraph)
 [![Qdrant](https://img.shields.io/badge/Qdrant-Vector_Search-DC2626.svg?style=for-the-badge&logo=qdrant&logoColor=white)](https://qdrant.tech/)
-[![Vercel](https://img.shields.io/badge/Vercel-Ready-black.svg?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-success?style=for-the-badge&logo=vercel&logoColor=white)](https://document-research-assistant-main.vercel.app)
+[![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-black.svg?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/agentic-pro/document-research-assistant-main)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 <p align="center">
   <strong>An enterprise-grade, privacy-first Retrieval-Augmented Generation (RAG) system with self-reflection citation verification, exact bounding-box document highlighting, and dual-mode (Local / BYOK Cloud) inference.</strong>
+  <br />
+  🌐 <strong>Live App:</strong> <a href="https://document-research-assistant-main.vercel.app">document-research-assistant-main.vercel.app</a> • ⚡ <strong>Vercel Console:</strong> <a href="https://vercel.com/agentic-pro/document-research-assistant-main">agentic-pro/document-research-assistant-main</a>
 </p>
 
 [🗺️ Delivery Roadmap](#️-product-delivery-roadmap) •
@@ -156,9 +159,16 @@ flowchart TD
 
 ## 🚀 Quick Start
 
-### Option A: Deploy Frontend to Vercel (1-Click Cloud)
+### Option A: Live Production App on Vercel (Cloud)
 
-Deploy the Next.js React 19 frontend instantly to Vercel:
+The frontend is live and deployed on Vercel:
+
+- 🌐 **Live Web Application**: [https://document-research-assistant-main.vercel.app](https://document-research-assistant-main.vercel.app)
+- ⚡ **Vercel Project Dashboard**: [https://vercel.com/agentic-pro/document-research-assistant-main](https://vercel.com/agentic-pro/document-research-assistant-main)
+
+#### Deploy Your Own Copy (1-Click Cloud Deploy)
+
+Deploy the Next.js React 19 frontend instantly to your own Vercel account:
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fjitesh2907%2Fdocument-research-assistant-main&root-directory=frontend&project-name=citation-rag-assistant&repository-name=document-research-assistant-main&env=NEXT_PUBLIC_API_URL)
 
