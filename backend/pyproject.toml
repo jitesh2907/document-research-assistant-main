@@ -2,6 +2,7 @@
 name = "citation-rag-backend"
 version = "0.1.0"
 description = "Local Multi-Document Research Assistant with Hybrid Search, LangGraph Self-Reflection, and Citation Verification"
+authors = [{ name = "Jitesh Middi", email = "jiteshmiddi777@gmail.com" }]
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",
